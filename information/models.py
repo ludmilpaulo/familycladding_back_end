@@ -82,11 +82,13 @@ class Team(models.Model):
 
 class Testimonial(models.Model):
     author = models.CharField(max_length=100)
-    position = models.CharField(max_length=100)
-    company = models.CharField(max_length=100)
-    image = models.ImageField(upload_to='testimonials/')
+    position = models.CharField(max_length=100, blank=True, default="")
+    company = models.CharField(max_length=100, blank=True, default="")
+    image = models.ImageField(upload_to='testimonials/', blank=True, null=True)
     content = models.TextField()
-    stars = models.IntegerField()
+    stars = models.IntegerField(default=5)
+    is_approved = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True, null=True, blank=True)
 
     def __str__(self):
         return self.author
