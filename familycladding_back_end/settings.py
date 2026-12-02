@@ -5,6 +5,17 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Load optional .env before reading any os.environ-backed settings
+# (GOOGLE_CLIENT_ID, SECRET_KEY, email, etc.)
+_env_path = BASE_DIR / '.env'
+if _env_path.exists():
+    for _line in _env_path.read_text(encoding='utf-8').splitlines():
+        _line = _line.strip()
+        if not _line or _line.startswith('#') or '=' not in _line:
+            continue
+        _key, _val = _line.split('=', 1)
+        os.environ.setdefault(_key.strip(), _val.strip())
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
@@ -247,16 +258,6 @@ GOOGLE_CLIENT_ID = os.environ.get('GOOGLE_CLIENT_ID', '')
 
 
 # Outbound email — Family Cladding studio mailbox (info@familycladding.co.za)
-# Load optional .env without requiring python-dotenv at runtime.
-_env_path = BASE_DIR / '.env'
-if _env_path.exists():
-    for _line in _env_path.read_text(encoding='utf-8').splitlines():
-        _line = _line.strip()
-        if not _line or _line.startswith('#') or '=' not in _line:
-            continue
-        _key, _val = _line.split('=', 1)
-        os.environ.setdefault(_key.strip(), _val.strip())
-
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtpout.secureserver.net')
 EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '465'))
 EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', 'True').lower() == 'true'
