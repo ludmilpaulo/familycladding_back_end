@@ -36,6 +36,7 @@ def tokens_for_user(user):
             "email": user.email,
             "name": user.get_full_name() or user.first_name or user.username,
             "is_staff": user.is_staff,
+            "is_superuser": user.is_superuser,
         },
     }
 
@@ -64,6 +65,7 @@ class EmailTokenObtainPairView(TokenObtainPairView):
                 "email": user.email,
                 "name": user.get_full_name() or user.first_name or user.username,
                 "is_staff": user.is_staff,
+                "is_superuser": user.is_superuser,
             }
             response.data = data
         return response
