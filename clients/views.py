@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.utils.crypto import get_random_string
 from rest_framework import generics, status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -125,7 +126,7 @@ def google_auth(request):
         user = User.objects.create_user(
             username=email,
             email=email,
-            password=User.objects.make_random_password(),
+            password=get_random_string(32),
             first_name=name[:150],
         )
         ClientProfile.objects.create(user=user, google_sub=sub)
