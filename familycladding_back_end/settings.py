@@ -85,6 +85,9 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:3001',
     'http://127.0.0.1:3001',
     'https://lopes.pythonanywhere.com',
+    'https://familycladding-front-end.vercel.app',
+    'https://familycladding.co.za',
+    'https://www.familycladding.co.za',
 ]
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:3000',
@@ -94,6 +97,9 @@ CSRF_TRUSTED_ORIGINS = [
     'http://127.0.0.1:8001',
     'http://localhost:8001',
     'https://lopes.pythonanywhere.com',
+    'https://familycladding-front-end.vercel.app',
+    'https://familycladding.co.za',
+    'https://www.familycladding.co.za',
 ]
 
 # Security settings for production
