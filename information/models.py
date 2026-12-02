@@ -97,6 +97,7 @@ class Testimonial(models.Model):
 
 
 
+from django.conf import settings
 from django.core.mail import send_mail
 from django.dispatch import receiver
 from django.db.models.signals import post_save
@@ -112,7 +113,10 @@ class Contact(models.Model):
     timestamp = models.DateTimeField(auto_now_add=True)
 
 @receiver(post_save, sender=Contact)
-def send_contact_email(sender, instance, **kwargs):
+def send_contact_email(sender, instance, created=False, raw=False, **kwargs):
+    # Skip during fixture loads and updates
+    if raw or not created:
+        return
     subject = "Thank you for contacting us!"
     message = f"""
     Thank you for contacting us!
